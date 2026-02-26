@@ -4,305 +4,533 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:background="@drawable/gradient_background">
 
-    <!-- UIN Input Section with QR Scanner -->
-    <com.google.android.material.card.MaterialCardView
+    <!-- Header Section -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="16dp"
-        app:cardElevation="4dp"
-        app:cardCornerRadius="8dp">
+        android:background="@drawable/header_gradient"
+        android:orientation="vertical"
+        android:padding="32dp"
+        android:gravity="center">
 
-        <LinearLayout
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Self Authentication"
+            android:textColor="@android:color/white"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Scan your order QR code"
+            android:textColor="@android:color/white"
+            android:textSize="16sp"
+            android:alpha="0.9" />
+
+    </LinearLayout>
+
+    <!-- Content Container -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:padding="24dp">
+
+        <!-- Main Content Card -->
+        <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="16dp">
+            android:layout_gravity="center"
+            app:cardElevation="12dp"
+            app:cardCornerRadius="24dp"
+            app:cardUseCompatPadding="true">
 
-            <!-- UIN Input Field -->
-            <LinearLayout
+            <FrameLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginBottom="12dp"
-                android:gravity="center_vertical">
+                android:padding="32dp">
 
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/qr_scanner_button"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:text="Scan Order QR Code"
-                    android:textSize="18sp"
-                    android:minWidth="48dp"
-                    android:contentDescription="Scan QR Code"
-                    android:backgroundTint="@android:color/holo_green_dark"
-                    style="@style/Widget.Material3.Button"
-                    />
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginBottom="12dp"
-                android:gravity="center_vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="UIN: "
-                    android:textSize="16sp"
-                    android:layout_marginEnd="8dp" />
-
-                <EditText
-                    android:id="@+id/uin_input"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:inputType="number"
-                    android:maxLength="12"
-                    android:text="3610817026"
-                    android:hint="Enter UIN or scan QR code"
-                    android:background="@android:drawable/edit_text"
-                    android:padding="8dp" />
-
-            </LinearLayout>
-
-            <!-- QR Scanner Section (Initially Hidden) -->
-            <LinearLayout
-                android:id="@+id/qr_scanner_section"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:visibility="gone">
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Position the QR code within the frame"
-                    android:textSize="14sp"
-                    android:gravity="center"
-                    android:layout_marginBottom="8dp"
-                    android:textColor="@android:color/darker_gray" />
-
-                <!-- QR Scanner Camera Preview -->
-                <FrameLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="250dp"
-                    android:background="@android:color/black">
-
-                    <!-- This will be replaced with actual camera preview in code -->
-                    <com.journeyapps.barcodescanner.BarcodeView
-                        android:id="@+id/barcode_scanner"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent" />
-
-                    <!-- Scanning overlay -->
-                    <View
-                        android:layout_width="200dp"
-                        android:layout_height="200dp"
-                        android:layout_gravity="center"
-                        android:background="@drawable/qr_scanner_overlay" />
-
-                </FrameLayout>
-
-                <!-- Scanner Controls -->
+                <!-- Step 1: Welcome State -->
                 <LinearLayout
+                    android:id="@+id/welcome_step"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:layout_marginTop="8dp"
-                    android:gravity="center">
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:visibility="visible">
 
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/toggle_flash"
+                    <ImageView
+                        android:layout_width="80dp"
+                        android:layout_height="80dp"
+                        android:layout_marginBottom="24dp"
+                        android:background="@drawable/circle_primary"
+                        android:src="@drawable/ic_qr_code"
+                        android:padding="20dp"
+                        app:tint="@android:color/white" />
+
+                    <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginEnd="8dp"
-                        android:text="💡 Flash"
-                        style="@style/Widget.Material3.Button.OutlinedButton" />
+                        android:text="Ready to Get Your Lunch?"
+                        android:textSize="24sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/text_primary"
+                        android:layout_marginBottom="12dp"
+                        android:gravity="center" />
 
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/close_scanner"
+                    <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:text="❌ Close"
-                        style="@style/Widget.Material3.Button.TextButton" />
+                        android:text="Scan the QR code from your lunch order to begin authentication"
+                        android:textSize="16sp"
+                        android:textColor="@color/text_secondary"
+                        android:layout_marginBottom="32dp"
+                        android:gravity="center"
+                        android:lineSpacingExtra="4dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_start_scan"
+                        android:layout_width="match_parent"
+                        android:layout_height="56dp"
+                        android:text="Start QR Scanner"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        app:icon="@drawable/ic_camera"
+                        app:iconGravity="textStart"
+                        app:iconPadding="12dp"
+                        app:cornerRadius="28dp"
+                        style="@style/Widget.Material3.Button" />
+
+                    <!-- Manual Input Section -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:layout_marginTop="24dp"
+                        android:padding="20dp"
+                        android:background="@drawable/manual_input_bg">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Or enter manually:"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="14sp"
+                            android:layout_marginBottom="12dp" />
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="16dp"
+                            app:boxBackgroundMode="outline"
+                            app:boxCornerRadiusTopStart="12dp"
+                            app:boxCornerRadiusTopEnd="12dp"
+                            app:boxCornerRadiusBottomStart="12dp"
+                            app:boxCornerRadiusBottomEnd="12dp">
+
+                            <EditText
+                                android:id="@+id/manual_order_input"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:hint="Enter Order Number"
+                                android:inputType="textNoSuggestions"
+                                android:maxLength="20"
+                                android:textAlignment="center"
+                                android:textSize="16sp" />
+
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btn_manual_continue"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:text="Continue"
+                            app:backgroundTint="@color/secondary_color"
+                            app:cornerRadius="20dp"
+                            style="@style/Widget.Material3.Button" />
+
+                    </LinearLayout>
 
                 </LinearLayout>
 
-            </LinearLayout>
-
-        </LinearLayout>
-
-    </com.google.android.material.card.MaterialCardView>
-
-    <!-- Action Buttons -->
-<!--    <LinearLayout-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:orientation="horizontal"-->
-<!--        android:layout_marginBottom="16dp">-->
-
-<!--        <com.google.android.material.button.MaterialButton-->
-<!--            android:id="@+id/discover"-->
-<!--            android:layout_width="0dp"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:layout_weight="1"-->
-<!--            android:layout_marginEnd="8dp"-->
-<!--            android:text="Discover"-->
-<!--            style="@style/Widget.Material3.Button" />-->
-
-<!--        <com.google.android.material.button.MaterialButton-->
-<!--            android:id="@+id/info"-->
-<!--            android:layout_width="0dp"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:layout_weight="1"-->
-<!--            android:layout_marginStart="8dp"-->
-<!--            android:text="Info"-->
-<!--            android:enabled="false"-->
-<!--            style="@style/Widget.Material3.Button" />-->
-
-<!--    </LinearLayout>-->
-
-
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/capture_all"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="16dp"
-        android:text="Authenticate"
-        android:backgroundTint="@android:color/holo_green_dark"
-        style="@style/Widget.Material3.Button" />
-
-    <!-- Results Section -->
-<!--    <ScrollView-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="0dp"-->
-<!--        android:layout_weight="1">-->
-
-<!--        <com.google.android.material.textview.MaterialTextView-->
-<!--            android:id="@+id/textbox"-->
-<!--            android:layout_width="match_parent"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:background="@drawable/textbox_background"-->
-<!--            android:padding="12dp"-->
-<!--            android:text="Response will appear here..."-->
-<!--            android:textSize="12sp"-->
-<!--            android:fontFamily="monospace"-->
-<!--            android:scrollbars="vertical" />-->
-
-<!--    </ScrollView>-->
-
-
-    <!-- Loading and Result Display -->
-    <com.google.android.material.card.MaterialCardView
-        android:id="@+id/result_card"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="16dp"
-        app:cardElevation="4dp"
-        app:cardCornerRadius="8dp"
-        android:visibility="gone">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="16dp"
-            android:gravity="center">
-
-            <!-- Loading State -->
-            <LinearLayout
-                android:id="@+id/loading_layout"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:visibility="gone">
-
-                <ProgressBar
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
-                    android:layout_marginEnd="12dp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
+                <!-- Step 2: QR Scanner -->
+                <LinearLayout
+                    android:id="@+id/scanner_step"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Sending biometrics request..."
-                    android:textSize="16sp" />
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:visibility="gone">
 
-            </LinearLayout>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Scan QR Code"
+                        android:textSize="24sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/text_primary"
+                        android:layout_marginBottom="12dp" />
 
-            <!-- Success State -->
-            <LinearLayout
-                android:id="@+id/success_layout"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:gravity="center"
-                android:visibility="gone">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Position your order QR code within the frame"
+                        android:textSize="16sp"
+                        android:textColor="@color/text_secondary"
+                        android:layout_marginBottom="24dp"
+                        android:gravity="center" />
 
-                <ImageView
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
-                    android:layout_marginBottom="12dp"
-                    android:src="@android:drawable/ic_dialog_info"
-                    app:tint="@android:color/holo_green_dark" />
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="300dp"
+                        android:layout_marginBottom="24dp"
+                        android:background="@drawable/camera_bg">
 
-                <TextView
-                    android:layout_width="wrap_content"
+                        <com.journeyapps.barcodescanner.BarcodeView
+                            android:id="@+id/barcode_scanner"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent" />
+
+                        <View
+                            android:layout_width="200dp"
+                            android:layout_height="200dp"
+                            android:layout_gravity="center"
+                            android:background="@drawable/scanner_overlay" />
+
+                    </FrameLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Scanning for QR code..."
+                        android:textColor="@color/text_secondary"
+                        android:layout_marginBottom="24dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_close_scanner"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Cancel"
+                        app:backgroundTint="@color/error_color"
+                        app:cornerRadius="20dp"
+                        style="@style/Widget.Material3.Button" />
+
+                </LinearLayout>
+
+                <!-- Step 3: Order Information -->
+                <LinearLayout
+                    android:id="@+id/order_step"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Authentication Successful!"
-                    android:textSize="18sp"
-                    android:textStyle="bold"
-                    android:textColor="@android:color/holo_green_dark" />
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:visibility="gone">
 
-            </LinearLayout>
+                    <ImageView
+                        android:layout_width="80dp"
+                        android:layout_height="80dp"
+                        android:layout_marginBottom="24dp"
+                        android:background="@drawable/circle_success"
+                        android:src="@drawable/ic_check"
+                        android:padding="20dp"
+                        app:tint="@android:color/white" />
 
-            <!-- Error State -->
-            <LinearLayout
-                android:id="@+id/error_layout"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:gravity="center"
-                android:visibility="gone">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Order Found!"
+                        android:textSize="24sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/text_primary"
+                        android:layout_marginBottom="24dp" />
 
-                <ImageView
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
-                    android:layout_marginBottom="12dp"
-                    android:src="@android:drawable/ic_dialog_alert"
-                    app:tint="@android:color/holo_red_dark" />
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="24dp"
+                        app:cardElevation="2dp"
+                        app:cardCornerRadius="16dp"
+                        app:cardBackgroundColor="@color/success_light">
 
-                <TextView
-                    android:layout_width="wrap_content"
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="20dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Lunch Order Details"
+                                android:textStyle="bold"
+                                android:textColor="@color/success_dark"
+                                android:layout_marginBottom="12dp" />
+
+                            <LinearLayout
+                                android:id="@+id/order_details_container"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical">
+                                <!-- Order details will be populated dynamically -->
+                            </LinearLayout>
+
+                        </LinearLayout>
+
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_start_auth"
+                        android:layout_width="match_parent"
+                        android:layout_height="56dp"
+                        android:text="Start Authentication"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        app:icon="@drawable/ic_fingerprint"
+                        app:iconGravity="textStart"
+                        app:iconPadding="12dp"
+                        app:cornerRadius="28dp"
+                        style="@style/Widget.Material3.Button" />
+
+                </LinearLayout>
+
+                <!-- Step 4: Loading/Authentication -->
+                <LinearLayout
+                    android:id="@+id/loading_step"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Authentication Failed"
-                    android:textSize="18sp"
-                    android:textStyle="bold"
-                    android:textColor="@android:color/holo_red_dark"
-                    android:layout_marginBottom="8dp" />
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:visibility="gone">
 
-                <TextView
-                    android:id="@+id/error_message"
-                    android:layout_width="wrap_content"
+                    <ImageView
+                        android:layout_width="80dp"
+                        android:layout_height="80dp"
+                        android:layout_marginBottom="24dp"
+                        android:background="@drawable/circle_warning"
+                        android:src="@drawable/ic_hourglass"
+                        android:padding="20dp"
+                        app:tint="@android:color/white" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Authenticating..."
+                        android:textSize="24sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/text_primary"
+                        android:layout_marginBottom="12dp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Please wait while we verify your identity"
+                        android:textSize="16sp"
+                        android:textColor="@color/text_secondary"
+                        android:layout_marginBottom="32dp"
+                        android:gravity="center" />
+
+                    <ProgressBar
+                        android:layout_width="60dp"
+                        android:layout_height="60dp"
+                        android:layout_marginBottom="24dp"
+                        android:indeterminateTint="@color/primary_color" />
+
+                    <TextView
+                        android:id="@+id/progress_text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Processing biometric data..."
+                        android:textColor="@color/text_secondary" />
+
+                </LinearLayout>
+
+                <!-- Step 5: Success -->
+                <LinearLayout
+                    android:id="@+id/success_step"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Error details will appear here"
-                    android:textSize="14sp"
-                    android:textColor="@android:color/darker_gray"
-                    android:gravity="center" />
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:visibility="gone">
 
-            </LinearLayout>
+                    <ImageView
+                        android:layout_width="80dp"
+                        android:layout_height="80dp"
+                        android:layout_marginBottom="24dp"
+                        android:background="@drawable/circle_success"
+                        android:src="@drawable/ic_check"
+                        android:padding="20dp"
+                        app:tint="@android:color/white" />
 
-        </LinearLayout>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Authentication Successful!"
+                        android:textSize="24sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/success_color"
+                        android:layout_marginBottom="12dp" />
 
-    </com.google.android.material.card.MaterialCardView>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Your lunch order has been verified. Please proceed to the lunch counter."
+                        android:textSize="16sp"
+                        android:textColor="@color/text_secondary"
+                        android:layout_marginBottom="32dp"
+                        android:gravity="center"
+                        android:lineSpacingExtra="4dp" />
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:cardElevation="2dp"
+                        app:cardCornerRadius="12dp"
+                        app:cardBackgroundColor="@color/neutral_light">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:padding="16dp"
+                            android:gravity="center_vertical">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="Returning to main screen in"
+                                android:textColor="@color/text_secondary" />
+
+                            <TextView
+                                android:id="@+id/success_countdown"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="5"
+                                android:textSize="24sp"
+                                android:textStyle="bold"
+                                android:textColor="@color/success_color"
+                                android:layout_marginStart="8dp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="seconds"
+                                android:textColor="@color/text_secondary"
+                                android:layout_marginStart="4dp" />
+
+                        </LinearLayout>
+
+                    </com.google.android.material.card.MaterialCardView>
+
+                </LinearLayout>
+
+                <!-- Step 6: Error -->
+                <LinearLayout
+                    android:id="@+id/error_step"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:visibility="gone">
+
+                    <ImageView
+                        android:layout_width="80dp"
+                        android:layout_height="80dp"
+                        android:layout_marginBottom="24dp"
+                        android:background="@drawable/circle_error"
+                        android:src="@drawable/ic_error"
+                        android:padding="20dp"
+                        app:tint="@android:color/white" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Authentication Failed"
+                        android:textSize="24sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/error_color"
+                        android:layout_marginBottom="12dp" />
+
+                    <TextView
+                        android:id="@+id/error_description"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Unable to verify your identity. Please try again or contact the lunch counter staff."
+                        android:textSize="16sp"
+                        android:textColor="@color/text_secondary"
+                        android:layout_marginBottom="32dp"
+                        android:gravity="center"
+                        android:lineSpacingExtra="4dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_try_again"
+                        android:layout_width="match_parent"
+                        android:layout_height="56dp"
+                        android:layout_marginBottom="24dp"
+                        android:text="Try Again"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        app:icon="@drawable/ic_refresh"
+                        app:iconGravity="textStart"
+                        app:iconPadding="12dp"
+                        app:cornerRadius="28dp"
+                        style="@style/Widget.Material3.Button" />
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:cardElevation="2dp"
+                        app:cardCornerRadius="12dp"
+                        app:cardBackgroundColor="@color/neutral_light">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:padding="16dp"
+                            android:gravity="center_vertical">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="Returning to main screen in"
+                                android:textColor="@color/text_secondary" />
+
+                            <TextView
+                                android:id="@+id/error_countdown"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="10"
+                                android:textSize="24sp"
+                                android:textStyle="bold"
+                                android:textColor="@color/error_color"
+                                android:layout_marginStart="8dp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="seconds"
+                                android:textColor="@color/text_secondary"
+                                android:layout_marginStart="4dp" />
+
+                        </LinearLayout>
+
+                    </com.google.android.material.card.MaterialCardView>
+
+                </LinearLayout>
+
+            </FrameLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+    </FrameLayout>
 
 </LinearLayout>
